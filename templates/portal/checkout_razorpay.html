@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block content %}
+<h2>Checkout — Order #{{ order.id }}</h2>
+<p><strong>Product:</strong> {{ order.mobile.name }} — ₹{{ order.amount|intcomma }}</p>
+<p><strong>Delivery:</strong> {{ order.get_delivery_type_display }}</p>
+
+{% if razorpay_key_id and rp_order_id %}
+  <form action="{% url 'payment_verify' %}" method="POST">
+    {% csrf_token %}
+    <script src="https://checkout.razorpay.com/v1/checkout.js"
+            data-key="{{ razorpay_key_id }}"
+            data-amount="{{ amount_paise }}"
+            data-currency="INR"
+            data-order_id="{{ rp_order_id }}"
+            data-buttontext="Pay with Razorpay"
+            data-name="Online Business Portal"
+            data-description="Order #{{ order.id }}"
+            data-theme.color="#111111">
+    </script>
+    <input type="hidden" name="local_order_id" value="{{ order.id }}">
+  </form>
+  <p style="margin-top:12px">Or choose <a class="btn" href="{% url 'cod_confirm' order.id %}">Cash on Delivery</a></p>
+{% else %}
+  <p>Razorpay not set up. Use <a class="btn" href="{% url 'cod_confirm' order.id %}">Cash on Delivery</a></p>
+{% endif %}
+{% endblock %}

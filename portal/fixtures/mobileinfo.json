@@ -1,0 +1,38 @@
+[
+  {
+    "model": "portal.mobileinfo",
+    "pk": 1,
+    "fields": {
+      "name": "Samsung Galaxy S24",
+      "manufacturer": "Samsung",
+      "price": "79999.00",
+      "features": "6.8-inch AMOLED, 200MP Camera, 5000mAh Battery",
+      "description": "Latest Samsung flagship with AI features.",
+      "image": "products/s24.jpg"
+    }
+  },
+  {
+    "model": "portal.mobileinfo",
+    "pk": 2,
+    "fields": {
+      "name": "iPhone 15 Pro Max",
+      "manufacturer": "Apple",
+      "price": "149999.00",
+      "features": "6.7-inch OLED, A17 Pro chip, Titanium design",
+      "description": "Apple's most powerful iPhone yet.",
+      "image": "products/iphone15.jpg"
+    }
+  },
+  {
+    "model": "portal.mobileinfo",
+    "pk": 3,
+    "fields": {
+      "name": "OnePlus 12",
+      "manufacturer": "OnePlus",
+      "price": "59999.00",
+      "features": "6.82-inch AMOLED, Snapdragon 8 Gen 3, 5400mAh battery",
+      "description": "Flagship killer with best value performance.",
+      "image": "products/oneplus12.jpg"
+    }
+  }
+]

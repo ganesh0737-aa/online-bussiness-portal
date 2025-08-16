@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block content %}
+<h2>My Orders</h2>
+{% if orders %}
+<table class="cart-table">
+  <tr><th>ID</th><th>Mobile</th><th>Amount</th><th>Status</th><th>Delivery</th><th>Date</th><th>Payment Ref</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>#{{ o.id }}</td>
+    <td>{{ o.mobile.name }}</td>
+    <td>₹{{ o.amount|intcomma }}</td>
+    <td>{{ o.get_status_display }}</td>
+    <td>{{ o.get_delivery_type_display }}</td>
+    <td>{{ o.date }}</td>
+    <td>{{ o.payment_ref }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No orders yet.</p>
+{% endif %}
+{% endblock %}
